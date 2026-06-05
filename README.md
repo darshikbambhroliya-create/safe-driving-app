@@ -1,56 +1,249 @@
-# Welcome to your Expo app 👋
+# 🚗 Safe Driving App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Overview
 
-## Get started
+Safe Driving App is a React Native mobile application built with Expo that uses device sensors to monitor driving behavior and generate a driving safety score in real time.
 
-1. Install dependencies
+The application analyzes sensor data from the Accelerometer, Gyroscope, Device Motion, and Magnetometer to detect unsafe driving events such as harsh braking, aggressive acceleration, sharp turns, excessive device movement, and possible phone handling while driving.
 
-   ```bash
-   npm install
-   ```
+The goal is to demonstrate how mobile sensors can be used in telematics, fleet management, insurance monitoring, and driver safety systems.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## Features
 
-In the output, you'll find options to open the app in a
+### Driving Session Management
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+* Start Drive
+* End Drive
+* Automatic session tracking
+* Drive duration calculation
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Sensor Integration
 
-## Get a fresh project
+* Accelerometer
+* Gyroscope
+* Device Motion
+* Magnetometer (Compass)
 
-When you're ready, run:
+### Event Detection
 
-```bash
-npm run reset-project
+* Harsh Braking
+* Harsh Acceleration
+* Sharp Turns
+* Aggressive Steering
+* Excessive Device Movement
+* Phone Handling Detection
+
+### Driving Score System
+
+* Initial Score: 100
+* Event-based score deductions
+* Safety rating generation
+
+### Dashboard
+
+* Driving status
+* Current score
+* Safety rating
+* Session duration
+* Event count
+* Event breakdown
+
+### Drive History
+
+* Session date
+* Duration
+* Score
+* Rating
+* Total events
+
+### UI Features
+
+* Dark Theme
+* Bottom Tab Navigation
+* Real-time Sensor Monitoring
+* Responsive Mobile Interface
+
+---
+
+## Tech Stack
+
+* React Native
+* Expo SDK
+* Expo Router
+* TypeScript
+* Expo Sensors
+* React Native Safe Area Context
+
+---
+
+## Sensor Thresholds
+
+### Accelerometer
+
+#### Harsh Braking
+
+```text
+acc.y < -2.5
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Penalty:
 
-### Other setup steps
+```text
+-5 Points
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+#### Harsh Acceleration
 
-## Learn more
+```text
+acc.y > 2.5
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Penalty:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```text
+-5 Points
+```
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+### Gyroscope
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+#### Sharp Turn
+
+```text
+|gyro.z| > 2
+```
+
+Penalty:
+
+```text
+-3 Points
+```
+
+#### Aggressive Steering
+
+```text
+|gyro.x| > 3 OR |gyro.y| > 3
+```
+
+Penalty:
+
+```text
+-4 Points
+```
+
+---
+
+### Device Motion
+
+#### Excessive Device Movement
+
+```text
+movement > 4
+```
+
+Penalty:
+
+```text
+-7 Points
+```
+
+#### Phone Handling
+
+```text
+movement > 8
+```
+
+Penalty:
+
+```text
+-10 Points
+```
+
+---
+
+## Driving Score Rating
+
+| Score    | Rating    |
+| -------- | --------- |
+| 90 - 100 | Excellent |
+| 75 - 89  | Good      |
+| 60 - 74  | Average   |
+| 40 - 59  | Poor      |
+| 0 - 39   | Dangerous |
+
+---
+
+## Folder Structure
+
+```text
+src
+│
+├── app
+│   ├── _layout.tsx
+│   └── (tabs)
+│       ├── _layout.tsx
+│       ├── index.tsx
+│       ├── accelerometer.tsx
+│       ├── gyroscope.tsx
+│       ├── devicemotion.tsx
+│       └── megnetometer.tsx
+│
+├── hooks
+│   ├── use-Accelerometer.ts
+│   ├── use-gyroscope.ts
+│   ├── use-deviecemotion.ts
+│   └── use-megnetometer.ts
+```
+
+---
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/darshikbambhroliya-create/safe-driving-app.git
+```
+
+Navigate to the project:
+
+```bash
+cd safe-driving-app
+```
+
+Install dependencies:
+
+```bash
+bun install
+```
+
+Start the project:
+
+```bash
+bunx expo start
+```
+
+---
+
+## Future Improvements
+
+* AsyncStorage persistence
+* SQLite database support
+* Route replay
+* Event timeline
+* Event heatmap
+* AI-generated driving feedback
+* Historical drive comparison
+* GPS integration
+* Cloud synchronization
+
+---
+
+## Author
+
+Darshik Bambhroliya
+
+Built using React Native, Expo Sensors, and TypeScript.
